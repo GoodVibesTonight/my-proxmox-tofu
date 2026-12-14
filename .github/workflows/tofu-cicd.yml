@@ -1,0 +1,53 @@
+name: OpenTofu CICD Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.opentofu-version'
+      - 'opentofu/**/*.tf'
+      - 'opentofu/**/*.tfvars'
+      - 'opentofu/**/*.tofu'
+      - 'opentofu/**/*.tpl'
+      - 'opentofu/**/*.sops.yaml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.opentofu-version'
+      - 'opentofu/**/*.tf'
+      - 'opentofu/**/*.tfvars'
+      - 'opentofu/**/*.tofu'
+      - 'opentofu/**/*.tpl'
+      - 'opentofu/**/*.sops.yaml'
+
+jobs:
+  tofu-fmt:
+    name: Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version_file: .opentofu-version
+      - name: Check formatting
+        run: tofu fmt -check -recursive .
+
+  tofu-validate:
+    name: Validate (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - infrastructure/terraform
+          - linux-containers/terraform
+          - virtual-machines/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version_file: .opentofu-version
+      - name: Init (backend disabled)
+        run: tofu -chdir=opentofu/${{ matrix.project }} init -backend=false -input=false
+      - name: Validate
+        run: tofu -chdir=opentofu/${{ matrix.project }} validate
