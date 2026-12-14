@@ -36,7 +36,7 @@
 - `virtual-machines.sops.yaml` file
 - `tofu.sh` file
 
-## [v0.0.1] - (09/12/2026)
+## [v0.0.1] - (14/12/2026)
 
 ### Added
 
