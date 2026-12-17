@@ -29,7 +29,7 @@ provider "proxmox" {
     node {
       name    = "NODE_NAME"
       address = "FQDN_FOR_NODE"
-      port    = PORT_NUMBER_GOES_HERE
+      port    = 2222 #PORT_NUMBER_GOES_HERE
     }
   }
 }
