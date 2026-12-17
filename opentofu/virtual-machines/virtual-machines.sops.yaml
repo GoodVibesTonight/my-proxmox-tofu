@@ -1,0 +1,15 @@
+# PURPOSELY LEFT UNENCRYPTED, ADD AGE KEYS TO .SOPS.YAML FILE THEN ENCRYPT THIS FILE PRIOR TO INPUTTING SECRETS #
+
+proxmox:
+  url: null
+  user: null
+  token: null
+users:
+  admin:
+    vm1_ssh_public_key: null
+    vm2_ssh_public_key: null
+    vm3_ssh_public_key: null
+  recovery:
+    vm1_ssh_public_key: null
+    vm2_ssh_public_key: null
+    vm3_ssh_public_key: null
