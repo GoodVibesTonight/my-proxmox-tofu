@@ -11,9 +11,9 @@ locals {
         shell       = cfg.shell
         lock_passwd = cfg.lock_passwd
       },
-      cfg.uid   != null ? { uid   = cfg.uid }   : {},
+      cfg.uid != null ? { uid = cfg.uid } : {},
       cfg.gecos != null ? { gecos = cfg.gecos } : {},
-      cfg.sudo  != null ? { sudo  = cfg.sudo }  : {},
+      cfg.sudo != null ? { sudo = cfg.sudo } : {},
       length(cfg.groups) > 0 ? { groups = cfg.groups } : {},
       length(cfg.ssh_authorized_keys) > 0 ? {
         ssh_authorized_keys = [

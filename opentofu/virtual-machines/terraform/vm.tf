@@ -5,7 +5,7 @@
 # -----===== VM CONFIGURATION =====----- #
 resource "proxmox_virtual_environment_vm" "vm" {
 
-  node_name   = var.node_name
+  node_name = var.node_name
 
   vm_id       = var.vm_id
   name        = var.vm_name
