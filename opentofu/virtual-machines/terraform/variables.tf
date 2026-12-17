@@ -102,7 +102,7 @@ variable "vm_disk_size" {
 variable "vm_template_id" {
   description = "Template ID to clone from"
   type        = number
-  default     = TEMPLATE_ID_GOES_HERE
+  default     = 9999 #TEMPLATE_ID_GOES_HERE
 }
 
 variable "vm_tags" {
