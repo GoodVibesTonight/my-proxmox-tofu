@@ -10,11 +10,11 @@
 
 ### Documentation
 
-## [unreleased] - (DD/MM/YYYY)
+## [v0.1.0] - (DD/MM/YYYY)
 
 ### Added
 
-- `virtual-machines/` directory under opentofu.
+- `virtual-machines/` directory under opentofu, storing all of the files for deploying virtual machines.
 - `config/cloud-init/` directory for storing cloud-init snippet files, used in virtual machine deployments.
 - `meta-data.tpl` file storing information regarding the virtual machine being deployed.
 - `network-config.tpl` file storing the network configuration for the virtual machine being deployed.
@@ -24,17 +24,27 @@
 - `vm2.tfvars` file containing the configuration for vm2.
 - `vm3.tfvars` file containing the configuration for vm3.
 - `terraform/` directory for storing all of the necessary opentofu files for virtual machine deployments.
-- `backend.tf` file
-- `backups.tf` file
-- `firewall.tf` file
-- `main.tf` file
-- `outputs.tf` file
-- `providers.tf` file
-- `variables.tf` file
-- `vm.tf` file
-- `.sops.yaml` file
-- `virtual-machines.sops.yaml` file
-- `tofu.sh` file
+- `backend.tf` file, specifying the backend for OpenTofu states, intentionally left blank to be supplied by the `tofu.sh` shell script.
+- `backups.tf` file, defining the backup jobs for each virtual machine.
+- `firewall.tf` file, defining the firewall configurations for each virtual machine deployed.
+- `main.tf` file, containing locals and data blocks for pulling in secrets and passing them into the `users` map.
+- `outputs.tf` file, defining the project outputs and the information pull from each file.
+- `providers.tf` file, specifying the provider configuration used by OpenTofu.
+- `variables.tf` file, defining the variables used in this project.
+- `vm.tf` file for specifically deploying the virtual machines defined in the .tfvars configuration files.
+- `.sops.yaml` configuration file for encrypted sops files, using age keys.
+- `virtual-machines.sops.yaml` **unencrypted** secrets file for deployments.
+- `tofu.sh` shell script file for deployment support.
+
+### Changed
+
+- `LICENSE` file with new name.
+- `CONTRIBUTORS.md` file to use new GitHub username.
+- `PULL_REQUEST_TEMPLATE.md` with new template for future pull requests.
+
+### Documentation
+
+- `CHANGELOG.md` with changes for v0.1.0 release of the project.
 
 ## [v0.0.1] - (14/12/2026)
 

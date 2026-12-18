@@ -1,0 +1,9 @@
+---
+# ============================================================= #
+#   VIRTUAL MACHINES OPENTOFU - SOPS ENCRYPTION CONFIGURATION   #
+# ============================================================= #
+
+creation_rules:
+  - path_regex: virtual-machines\.sops\.(yml|yaml)$
+    age: >-
+      YOUR_AGE_KEYS_GO_HERE
