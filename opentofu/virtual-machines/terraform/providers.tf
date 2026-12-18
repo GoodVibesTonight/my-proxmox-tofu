@@ -18,18 +18,22 @@ terraform {
 }
 
 # -----===== PROXMOX PROVIDER CONFIGURATION =====----- #
-provider "proxmox" {
-  endpoint  = data.sops_file.secrets.data["proxmox.url"]
-  api_token = data.sops_file.secrets.data["proxmox.token"]
-  insecure  = false
-  ssh {
-    username    = "PROXMOX_USERNAME"
-    private_key = file("~/.ssh/PRIVATE_KEY_FILE_NAME")
 
-    node {
-      name    = "NODE_NAME"
-      address = "FQDN_FOR_NODE"
-      port    = 2222 #PORT_NUMBER_GOES_HERE
-    }
-  }
-}
+# COMMENTED OUT TO AVOID GITHUB PIPELINE TOFU VALIDATION FAILURES #
+# REMOVE THESE COMMENTS LOCALLY TO UTILIZE THIS VM PROJECT CODE   #
+
+# provider "proxmox" {
+#  endpoint  = data.sops_file.secrets.data["proxmox.url"]
+#  api_token = data.sops_file.secrets.data["proxmox.token"]
+#  insecure  = false
+#  ssh {
+#    username    = "PROXMOX_USERNAME"
+#    private_key = file("~/.ssh/PRIVATE_KEY_FILE_NAME")
+#
+#    node {
+#      name    = "NODE_NAME"
+#      address = "FQDN_FOR_NODE"
+#      port    = PORT_NUMBER
+#    }
+#  }
+#}
